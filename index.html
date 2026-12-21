@@ -3,211 +3,446 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minamoto HQ — Trust Center, Privacy Policy &amp; Support SLA</title>
+  <title>Minamoto HQ — Trust, Security &amp; Support</title>
+  <meta name="description" content="Official privacy policy, security architecture, data residency, and customer support SLA for Atlassian Cloud apps published by Minamoto HQ." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 64' fill='none'%3E%3Cpath d='M10 52L21.2 29.2C23 25.6 26.8 24.8 29.6 26.8L19.2 52Z' fill='%23111'/%3E%3Cpath d='M23.2 22.4C25.4 15.2 28.6 12 32.4 12C36.2 12 38.4 15.6 41.2 22.2L45.4 32C47.4 36.4 50.2 37.8 53.8 36.6C51.6 42.4 47.2 45.2 42.6 44C39.2 43.1 36.8 39.6 34.4 33.8L31.4 26.6C29.6 22.4 26.6 21 23.2 22.4Z' fill='%23111'/%3E%3Cpath d='M42.8 24.8L48.2 14.8C49.8 11.8 54.4 11.8 56.2 15.2L70 52H60.4L51.8 27.6L47.2 35.8Z' fill='%23111'/%3E%3Cpath d='M31.2 31.4L35.6 41.2C38.2 46.8 42.4 49 48.4 48C45.8 52.4 40.4 53.8 35.6 51.2C32.2 49.4 29.8 45.4 27.4 39.2Z' fill='%2300B37E'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1220;
-      --card: #141e33;
-      --card-alt: #1a2640;
-      --border: #293856;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #10b981;
+      --bg: #F7F7F7;
+      --white: #FFFFFF;
+      --ink: #111111;
+      --ink-soft: #333333;
+      --ink-muted: #666666;
+      --rule: #E2E2E2;
+      --rule-strong: #111111;
+      --emerald: #00B37E;
+      --font-sans: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.75;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .nav {
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 18, 32, 0.92);
+
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: #BDBDBD;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
       position: sticky;
       top: 0;
-      backdrop-filter: blur(8px);
+      z-index: 10;
     }
-    .nav-inner {
-      max-width: 920px;
+
+    .header-inner {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 24px 48px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+
+    .lead {
+      max-width: 680px;
+      color: var(--ink-soft);
+      font-size: 16px;
+      margin: 0 0 24px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .meta-bar strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .sheet {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      padding: 36px 40px;
+      margin-bottom: 24px;
+    }
+
+    .sec-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+
+    h2 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .apps-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .apps-table th,
+    .apps-table td {
+      text-align: left;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .apps-table th {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-top: 4px;
+    }
+
+    .apps-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .policy-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .policy-list li {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14.5px;
+    }
+
+    .policy-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .policy-key {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .policy-val {
+      color: var(--ink-soft);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg);
+      padding: 1px 5px;
+      border: 1px solid var(--rule);
+    }
+
+    .sla-note {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      background: var(--white);
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0.02em;
-      color: var(--text);
-    }
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      font-size: 14px;
-    }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-    .container { max-width: 920px; margin: 0 auto; padding: 44px 20px 80px; }
-    .badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.38);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    h1 { font-size: 32px; margin: 14px 0 10px; line-height: 1.25; }
-    .subtitle { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .app-card {
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-    .app-tag {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .app-card h3 { margin: 0 0 6px; font-size: 16px; }
-    .app-card p { margin: 0; font-size: 13px; color: var(--muted); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px 28px;
-      margin-bottom: 22px;
-    }
-    h2 { margin-top: 0; font-size: 20px; color: var(--accent); }
-    ul { padding-left: 20px; margin: 0; }
-    li { margin-bottom: 10px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
-    }
-    th { color: var(--muted); font-weight: 600; }
-    .status-ok { color: #34d399; font-weight: 600; }
-    code {
-      background: rgba(11, 18, 32, 0.85);
-      padding: 2px 6px;
-      border-radius: 4px;
       font-size: 13px;
-      color: #bae6fd;
+      color: var(--ink-muted);
     }
-    footer { color: var(--muted); font-size: 13px; margin-top: 36px; text-align: center; }
+
+    @media (max-width: 680px) {
+      .sheet { padding: 24px 20px; }
+      .policy-list li { grid-template-columns: 1fr; gap: 4px; }
+      .nav-links { gap: 14px; }
+    }
   </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="nav-inner">
-      <span class="brand">Minamoto HQ</span>
-      <nav class="nav-links" aria-label="Trust Center Navigation">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Minamoto HQ Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64" width="28" height="22" fill="none" aria-hidden="true">
+          <path d="M 10 52 L 21.2 29.2 C 23 25.6, 26.8 24.8, 29.6 26.8 L 19.2 52 Z" fill="#111111"/>
+          <path d="M 23.2 22.4 C 25.4 15.2, 28.6 12, 32.4 12 C 36.2 12, 38.4 15.6, 41.2 22.2 L 45.4 32 C 47.4 36.4, 50.2 37.8, 53.8 36.6 C 51.6 42.4, 47.2 45.2, 42.6 44 C 39.2 43.1, 36.8 39.6, 34.4 33.8 L 31.4 26.6 C 29.6 22.4, 26.6 21, 23.2 22.4 Z" fill="#111111"/>
+          <path d="M 42.8 24.8 L 48.2 14.8 C 49.8 11.8, 54.4 11.8, 56.2 15.2 L 70 52 L 60.4 52 L 51.8 27.6 L 47.2 35.8 Z" fill="#111111"/>
+          <path d="M 31.2 31.4 L 35.6 41.2 C 38.2 46.8, 42.4 49, 48.4 48 C 45.8 52.4, 40.4 53.8, 35.6 51.2 C 32.2 49.4, 29.8 45.4, 27.4 39.2 Z" fill="#00B37E"/>
+        </svg>
+        <span class="brand-name">MINAMOTO HQ</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="#apps">Apps</a>
-        <a href="#status">Status</a>
-        <a href="#privacy">Privacy Policy</a>
+        <a href="#privacy">Privacy</a>
         <a href="#security">Security</a>
-        <a href="#sla">Support &amp; SLA</a>
+        <a href="#sla">Support</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <span class="badge">100% Runs on Atlassian &bull; Zero External Egress</span>
-    <h1>Trust Center, Privacy Policy &amp; Support SLA</h1>
-    <p class="subtitle">
-      Official compliance, security, data residency, and customer support portal for Atlassian Cloud apps published by <strong>Minamoto HQ</strong> (<code>minamotohq.com</code>). Last updated: December 21, 2026.
-    </p>
-
-    <section class="apps-grid" id="apps" aria-label="Covered Atlassian Forge Apps">
-      <article class="app-card">
-        <div class="app-tag">Confluence Cloud</div>
-        <h3>RTL Flow for Confluence</h3>
-        <p>Native Hebrew, Arabic, Persian &amp; Urdu BiDi layout assistant, RTL Flow Block macro, and bulk space manager with PDF/Word export.</p>
-      </article>
-      <article class="app-card">
-        <div class="app-tag">Confluence Cloud</div>
-        <h3>DocuApprove ISO</h3>
-        <p>ISO 9001, ISO 27001, ISO 13485 &amp; SOC 2 document control, electronic approvals, Separation of Duties (SoD), and SHA-256 audit trails.</p>
-      </article>
-      <article class="app-card">
-        <div class="app-tag">Jira Cloud</div>
-        <h3>AuditGuard J-SOX</h3>
-        <p>Bilingual (EN/JA) J-SOX, ITGC &amp; ISO 27001 change management, SoD enforcement, periodic access review diffs, and audit-ready CSV exports.</p>
-      </article>
-    </section>
-
-    <section class="card" id="status">
-      <h2>Live Service Status</h2>
-      <p><span class="status-ok">&#9679; All Systems Operational</span> &mdash; All three apps execute exclusively on Atlassian Forge Cloud infrastructure and inherit Atlassian&rsquo;s 99.9% Monthly Uptime SLA with zero external servers or third-party subprocessors.</p>
-    </section>
-
-    <section class="card" id="privacy">
-      <h2>1. Privacy Policy &amp; Data Residency</h2>
-      <ul>
-        <li><strong>Zero External Servers or Subprocessors:</strong> All three apps run 100% on Atlassian Forge (<code>Runs on Atlassian</code>) with zero external network egress (no <code>permissions.external</code> scopes in any manifest).</li>
-        <li><strong>Atlassian-Hosted Storage Only:</strong> App configuration, pre-fix RTL snapshots, document approval records, access snapshots, and SHA-256 audit chains are stored exclusively in Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>) inside your Atlassian Cloud tenancy.</li>
-        <li><strong>Data Residency &amp; Encryption:</strong> Automatically inherits your Atlassian Cloud Data Residency realm and Atlassian encryption at rest (AES-256) and in transit (TLS 1.2+).</li>
-        <li><strong>No Data Sale / No AI Training:</strong> Minamoto HQ never collects, sells, shares with third parties, or uses customer content or personal data to train AI or machine-learning models.</li>
-        <li><strong>Data Retention &amp; Deletion:</strong> Uninstalling an app immediately revokes all app permissions, and Forge-hosted app data is automatically purged per Atlassian Forge retention policies. For data inquiries, email <a href="mailto:support@minamotohq.com">support@minamotohq.com</a>.</li>
-      </ul>
-    </section>
-
-    <section class="card" id="security">
-      <h2>2. Security Architecture &amp; Vulnerability Disclosure</h2>
-      <ul>
-        <li><strong>OAuth 2.0 &amp; Least Privilege:</strong> Authentication relies strictly on Atlassian Forge OAuth 2.0 (<code>asUser()</code> / <code>asApp()</code>) with minimal required scopes. Zero customer API tokens or passwords are stored.</li>
-        <li><strong>Strict CSP &amp; Output Sanitization:</strong> Zero inline scripts or external CDN imports in Custom UI, strict DOM text rendering, and RFC-4180 spreadsheet formula-injection neutralization across all CSV exports.</li>
-        <li><strong>Tamper-Evident Cryptographic Audit Trails:</strong> DocuApprove ISO and AuditGuard J-SOX record every compliance event in a SHA-256 hash chain verifiable directly in-app.</li>
-        <li><strong>Vulnerability Response SLA:</strong> Critical and High security reports are acknowledged within 24 hours and remediated within 72 hours.</li>
-        <li><strong>Security Contact:</strong> <a href="mailto:security@minamotohq.com">security@minamotohq.com</a></li>
-      </ul>
-    </section>
-
-    <section class="card" id="sla">
-      <h2>3. Customer Support &amp; SLA</h2>
-      <p>
-        Support Contact: <a href="mailto:support@minamotohq.com">support@minamotohq.com</a> &bull;
-        Business Hours: Monday &ndash; Friday, 09:00 &ndash; 18:00 JST (excluding Japanese national holidays).
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">Trust &amp; Compliance Documentation</p>
+      <h1>Privacy Policy, Security &amp; Support SLA</h1>
+      <p class="lead">
+        Technical documentation covering data handling, security architecture, data residency, and customer support commitments for Atlassian Cloud apps published by Minamoto HQ.
       </p>
-      <table>
+      <div class="meta-bar" id="status">
+        <span><span class="status-dot"></span><strong>Status:</strong> Operational (Atlassian Forge Cloud)</span>
+        <span><strong>Architecture:</strong> Runs on Atlassian / Zero External Egress</span>
+        <span><strong>Updated:</strong> December 21, 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="sheet" id="apps">
+      <p class="sec-num">01 / SCOPE</p>
+      <h2>Covered Atlassian Cloud Apps</h2>
+      <table class="apps-table">
         <thead>
-          <tr><th>Severity</th><th>Description</th><th>Target First Response</th></tr>
+          <tr>
+            <th>Application</th>
+            <th>Platform</th>
+            <th>Hosting &amp; Data Boundary</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>Severity 1 (Critical)</td><td>App unavailable or critical compliance workflow blocked</td><td>Within 1 business day (&le; 24h)</td></tr>
-          <tr><td>Severity 2 (High)</td><td>Major defect with an available workaround</td><td>Within 2 business days</td></tr>
-          <tr><td>Severity 3 (Normal)</td><td>General questions, configuration guidance, feature requests</td><td>Within 3 business days</td></tr>
+          <tr>
+            <td><strong>RTL Flow for Confluence</strong><br />Native Hebrew, Arabic, Persian &amp; Urdu BiDi layout and bulk fixer</td>
+            <td>Confluence Cloud</td>
+            <td>100% Atlassian Forge (<code>Runs on Atlassian</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>DocuApprove ISO</strong><br />ISO 9001, ISO 27001, ISO 13485 &amp; SOC 2 document control and approvals</td>
+            <td>Confluence Cloud</td>
+            <td>100% Atlassian Forge (<code>Runs on Atlassian</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>AuditGuard J-SOX</strong><br />Bilingual (EN/JA) J-SOX, ITGC &amp; ISO 27001 change control and SoD audit</td>
+            <td>Jira Cloud</td>
+            <td>100% Atlassian Forge (<code>Runs on Atlassian</code>)</td>
+          </tr>
         </tbody>
       </table>
     </section>
 
-    <footer>
-      &copy; 2026 Minamoto HQ (<code>minamotohq.com</code>) &bull; Native Atlassian Forge Apps &bull; Zero External Infrastructure
-    </footer>
+    <section class="sheet" id="privacy">
+      <p class="sec-num">02 / PRIVACY</p>
+      <h2>Privacy Policy &amp; Data Residency</h2>
+      <ul class="policy-list">
+        <li>
+          <span class="policy-key">Zero External Servers</span>
+          <span class="policy-val">All three applications execute exclusively within Atlassian Forge infrastructure with zero external network egress (no <code>permissions.external</code> declarations) and no third-party subprocessors.</span>
+        </li>
+        <li>
+          <span class="policy-key">Atlassian-Hosted Storage</span>
+          <span class="policy-val">Configuration, pre-fix RTL snapshots, approval state, access snapshots, and SHA-256 audit logs are stored solely inside Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>) bound to your Atlassian Cloud site.</span>
+        </li>
+        <li>
+          <span class="policy-key">Data Residency &amp; Encryption</span>
+          <span class="policy-val">Apps automatically inherit your Atlassian Cloud Data Residency realm and Atlassian platform encryption at rest (AES-256) and in transit (TLS 1.2+).</span>
+        </li>
+        <li>
+          <span class="policy-key">No Data Sale or AI Training</span>
+          <span class="policy-val">Minamoto HQ does not collect, sell, transfer to third parties, or use customer content or user information for AI or machine-learning model training.</span>
+        </li>
+        <li>
+          <span class="policy-key">Retention &amp; Deletion</span>
+          <span class="policy-val">Uninstalling an app immediately revokes all access tokens, and Forge-hosted app data is purged according to Atlassian Forge retention policies. Privacy inquiries: <a href="mailto:support@minamotohq.com">support@minamotohq.com</a>.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sheet" id="security">
+      <p class="sec-num">03 / SECURITY</p>
+      <h2>Security Architecture &amp; Disclosure</h2>
+      <ul class="policy-list">
+        <li>
+          <span class="policy-key">Authentication</span>
+          <span class="policy-val">Strictly Atlassian Forge OAuth 2.0 (<code>asUser()</code> / <code>asApp()</code>) using least-privilege scopes. No customer API tokens, credentials, or secrets are stored.</span>
+        </li>
+        <li>
+          <span class="policy-key">Application Controls</span>
+          <span class="policy-val">Strict Content Security Policy (zero inline scripts or external CDNs in Custom UI), safe DOM text rendering, and RFC-4180 spreadsheet formula-injection neutralization on all CSV exports.</span>
+        </li>
+        <li>
+          <span class="policy-key">Tamper-Evident Audit Chain</span>
+          <span class="policy-val">DocuApprove ISO and AuditGuard J-SOX chain compliance events using SHA-256 digests verifiable directly within the application interface.</span>
+        </li>
+        <li>
+          <span class="policy-key">Vulnerability Disclosure</span>
+          <span class="policy-val">Report security issues to <a href="mailto:security@minamotohq.com">security@minamotohq.com</a>. Critical and High reports are acknowledged within 24 hours and remediated within 72 hours.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sheet" id="sla">
+      <p class="sec-num">04 / SUPPORT</p>
+      <h2>Customer Support &amp; SLA</h2>
+      <p class="sla-note">
+        Email: <a href="mailto:support@minamotohq.com">support@minamotohq.com</a> &nbsp;|&nbsp;
+        Hours: Monday &ndash; Friday, 09:00 &ndash; 18:00 JST (excluding Japanese national holidays)
+      </p>
+      <table class="apps-table">
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Definition</th>
+            <th>Target First Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Severity 1 (Critical)</strong></td>
+            <td>Application unavailable or core workflow blocked</td>
+            <td>Within 1 business day (&le; 24h)</td>
+          </tr>
+          <tr>
+            <td><strong>Severity 2 (High)</strong></td>
+            <td>Major defect with an available workaround</td>
+            <td>Within 2 business days</td>
+          </tr>
+          <tr>
+            <td><strong>Severity 3 (Normal)</strong></td>
+            <td>Configuration questions, general support, feature requests</td>
+            <td>Within 3 business days</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
   </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span><strong>MINAMOTO HQ</strong> &mdash; minamotohq.com</span>
+      <span>&copy; 2026 Minamoto HQ. Hosted natively on Atlassian Forge.</span>
+    </div>
+  </footer>
 </body>
 </html>
